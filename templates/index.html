@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Auto Form Filler</title>
+    <style>
+        body {
+            background-color: #2C3E50;
+            color: white;
+            font-family: Arial;
+            padding: 40px;
+        }
+        form {
+            background: #34495E;
+            padding: 20px;
+            border-radius: 8px;
+            width: 50%;
+            margin: auto;
+            position: relative;
+        }
+        input, label {
+            display: block;
+            margin: 10px 0;
+            width: 100%;
+        }
+        input {
+            padding: 8px;
+        }
+        button {
+            background: #4CAF50;
+            color: white;
+            padding: 10px;
+            font-size: 18px;
+            width: 100%;
+            margin-top: 20px;
+            border: none;
+            cursor: pointer;
+        }
+        #spinner {
+            display: none;
+            text-align: center;
+            margin-top: 20px;
+        }
+        .loader {
+            border: 6px solid #f3f3f3;
+            border-top: 6px solid #4CAF50;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: auto;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <h2>Fill  Form</h2>
+    <form method="POST" action="/submit" onsubmit="showSpinner()">
+        <label>First Name:</label>
+        <input type="text" name="fname" required>
+        <label>Last Name:</label>
+        <input type="text" name="lname" required>
+        <label>Date of Birth (YYYY-MM-DD):</label>
+        <input type="text" name="dob">
+        <label>Phone Number:</label>
+        <input type="text" name="phoneNo" required>
+        <label>State:</label>
+        <input type="text" name="state" required>
+        <label>Zip Code:</label>
+        <input type="text" name="zipcode" required>
+        <button type="submit" id="submitBtn">Submit</button>
+
+        <div id="spinner">
+            <div class="loader"></div>
+            <p>Processing... Please wait.</p>
+        </div>
+    </form>
+    {% if message %}
+        <div class="message {% if '❌' in message %}error{% endif %}">
+            {{ message }}
+        </div>
+    {% endif %}
+
+    <script>
+        function showSpinner() {
+            document.getElementById('submitBtn').disabled = true;
+            document.getElementById('spinner').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
